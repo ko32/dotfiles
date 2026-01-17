@@ -1,0 +1,78 @@
+﻿; ==================================
+; Caps / Space デュアルレイヤー
+; AutoHotkey v2
+; ==================================
+
+CapsLayer  := false
+SpaceLayer := false
+
+; ---------- Caps ----------
+CapsLock::{
+    global CapsLayer
+
+    ; CapsLock を無効化
+    SetCapsLockState("Off")
+
+    ; 長押し判定
+    if KeyWait("CapsLock", "T0.2") {
+        ; 単押し → IME
+        Send("{vkF3sc029}")
+    } else {
+        ; 長押し → Capsレイヤー
+        CapsLayer := true
+        KeyWait("CapsLock")
+        CapsLayer := false
+    }
+}
+
+; ---------- Space ----------
+*Space::{
+    global SpaceLayer
+
+    ; 長押し判定
+    if KeyWait("Space", "T0.25") {
+        ; 単押し → Space
+        Send("{Space}")
+    } else {
+        ; 長押し → Spaceレイヤー
+        SpaceLayer := true
+        KeyWait("Space")
+        SpaceLayer := false
+    }
+}
+
+; ==================================
+; Caps レイヤー
+; ==================================
+#HotIf CapsLayer
+
+h::Send("{Left}")
+j::Send("{Down}")
+k::Send("{Up}")
+l::Send("{Right}")
+
+u::Send("{Home}")
+o::Send("{End}")
+
+n::Send("{Backspace}")
+m::Send("{Delete}")
+
+#HotIf
+
+; ==================================
+; Space レイヤー
+; ==================================
+#HotIf SpaceLayer
+
+h::Send("(")
+j::Send(")")
+k::Send("[")
+l::Send("]")
+
+u::Send("{")
+o::Send("}")
+
+n::Send("_")
+m::Send("-")
+
+#HotIf
