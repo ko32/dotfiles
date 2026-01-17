@@ -1,10 +1,37 @@
-﻿; ==================================
+; ==================================
 ; Caps / Space デュアルレイヤー
 ; AutoHotkey v2
 ; ==================================
 
 CapsLayer  := false
 SpaceLayer := false
+
+; ---------- Shift ----------
+*LShift::{
+    ; 長押し判定
+    if KeyWait("LShift", "T0.2") {
+        ; 単押し → IME
+        Send("{vkF3sc029}")
+    } else {
+        ; 長押し → 通常のShiftとして機能
+        Send("{LShift down}")
+        KeyWait("LShift")
+        Send("{LShift up}")
+    }
+}
+
+*RShift::{
+    ; 長押し判定
+    if KeyWait("RShift", "T0.2") {
+        ; 単押し → IME
+        Send("{vkF3sc029}")
+    } else {
+        ; 長押し → 通常のShiftとして機能
+        Send("{RShift down}")
+        KeyWait("RShift")
+        Send("{RShift up}")
+    }
+}
 
 ; ---------- Caps ----------
 CapsLock::{
