@@ -42,8 +42,8 @@ CapsLock::{
 
     ; 長押し判定
     if KeyWait("CapsLock", "T0.2") {
-        ; 単押し → IME
-        Send("{vkF3sc029}")
+        ; 単押し → ESC
+        Send("{Esc}")
     } else {
         ; 長押し → Capsレイヤー
         CapsLayer := true
