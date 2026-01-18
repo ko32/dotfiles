@@ -51,17 +51,21 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 ; ==================================
 ; デフォルトレイヤー
 ; ==================================
+*a::HandleHomeRowMod("a", "{LCtrl down}", "{LCtrl up}", "a")
+
+*`;::HandleHomeRowMod(";", "{LCtrl down}", "{LCtrl up}", ";")
+
+*s::HandleHomeRowMod("s", "{LWin down}", "{LWin up}", "s")
+
+*l::HandleHomeRowMod("l", "{LWin down}", "{LWin up}", "l")
+
 *d::HandleHomeRowMod("d", "{Alt down}", "{Alt up}", "d")
 
-*f::HandleHomeRowMod("f", "{LWin down}", "{LWin up}", "f")
-
-*g::HandleHomeRowMod("g", "{LCtrl down}", "{LCtrl up}", "g")
-
-*h::HandleHomeRowMod("h", "{LCtrl down}", "{LCtrl up}", "h")
-
-*j::HandleHomeRowMod("j", "{LWin down}", "{LWin up}", "j")
-
 *k::HandleHomeRowMod("k", "{Alt down}", "{Alt up}", "k")
+
+*f::HandleHomeRowMod("f", "{Shift down}", "{Shift up}", "f")
+
+*j::HandleHomeRowMod("j", "{Shift down}", "{Shift up}", "j")
 
 ; ==================================
 ; ESC 同時押しキーマップ
