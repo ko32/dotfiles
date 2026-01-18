@@ -44,7 +44,7 @@ CapsLock::{
     global SpaceLayer
 
     ; 長押し判定
-    if KeyWait("Space", "T0.25") {
+    if KeyWait("Space", "T0.2") {
         ; 単押し → Space
         Send("{Space}")
     } else {
@@ -84,6 +84,7 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 ; デフォルトレイヤー
 ; ==================================
 '::Send("{-}")
++'::Send("{_}")
 [::Send("{Backspace}")
 ]::Send("{Delete}")
 
@@ -195,11 +196,5 @@ j::Send("7")
 k::Send("8")
 l::Send("9")
 `;::Send("0")
-
-u::Send("{")
-o::Send("}")
-
-n::Send("_")
-m::Send("-")
 
 #HotIf
