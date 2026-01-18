@@ -69,6 +69,13 @@ CapsLock::{
 }
 
 ; ==================================
+; デフォルトレイヤー
+; ==================================
+'::Send("{-}")
+[::Send("{Backspace}")
+]::Send("{Delete}")
+
+; ==================================
 ; Caps レイヤー
 ; ==================================
 #HotIf CapsLayer
@@ -78,11 +85,8 @@ j::Send("{Down}")
 k::Send("{Up}")
 l::Send("{Right}")
 
-u::Send("{Home}")
-o::Send("{End}")
-
-n::Send("{Backspace}")
-m::Send("{Delete}")
+n::Send("{Home}")
+m::Send("{End}")
 
 #HotIf
 
