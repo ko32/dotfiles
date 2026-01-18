@@ -1,3 +1,5 @@
+#Requires AutoHotkey v2.0
+
 ; ==================================
 ; Caps / Space デュアルレイヤー
 ; AutoHotkey v2
