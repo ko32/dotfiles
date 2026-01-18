@@ -3,57 +3,24 @@
 ; AutoHotkey v2
 ; ==================================
 
-CapsLayer  := false
-SpaceLayer := false
-
 ; ---------- Shift ----------
-*LShift::{
+*Shift::{
     ; 長押し判定
-    if KeyWait("LShift", "T0.2") {
-        ; 単押し → IME
-        Send("{vkF3sc029}")
-    } else {
-        ; 長押し → 通常のShiftとして機能
-        Send("{LShift down}")
-        KeyWait("LShift")
-        Send("{LShift up}")
-    }
+        Send("{Shift down}")
+        KeyWait("Shift")
+        Send("{Shift up}")
 }
-
 ; ---------- Caps ----------
-CapsLock::{
-    global CapsLayer
-
-    ; CapsLock を無効化
-    SetCapsLockState("Off")
-
+*Esc::{
     ; 長押し判定
-    if KeyWait("CapsLock", "T0.2") {
-        ; 単押し → ESC
+    if KeyWait("Space", "T0.2") {
+        ; 単押し → Space
         Send("{Esc}")
-    } else {
-        ; 長押し → Capsレイヤー
-        CapsLayer := true
-        KeyWait("CapsLock")
-        CapsLayer := false
     }
 }
 
 ; ---------- Space ----------
-*Space::{
-    global SpaceLayer
-
-    ; 長押し判定
-    if KeyWait("Space", "T0.2") {
-        ; 単押し → Space
-        Send("{Space}")
-    } else {
-        ; 長押し → Spaceレイヤー
-        SpaceLayer := true
-        KeyWait("Space")
-        SpaceLayer := false
-    }
-}
+Space::Send("{Space}")
 
 ; ==================================
 ; ヘルパー関数
@@ -88,123 +55,39 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 [::Send("{Backspace}")
 ]::Send("{Delete}")
 
-*d::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("d")
-        return
-    }
-    if SpaceLayer {
-        Send("3")
-        return
-    }
-    HandleHomeRowMod("d", "{Alt down}", "{Alt up}", "d")
-}
+*d::HandleHomeRowMod("d", "{Alt down}", "{Alt up}", "d")
 
-*f::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("f")
-        return
-    }
-    if SpaceLayer {
-        Send("4")
-        return
-    }
-    HandleHomeRowMod("f", "{LWin down}", "{LWin up}", "f")
-}
+*f::HandleHomeRowMod("f", "{LWin down}", "{LWin up}", "f")
 
-*g::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("g")
-        return
-    }
-    if SpaceLayer {
-        Send("5")
-        return
-    }
-    HandleHomeRowMod("g", "{LCtrl down}", "{LCtrl up}", "g")
-}
+*g::HandleHomeRowMod("g", "{LCtrl down}", "{LCtrl up}", "g")
 
-*h::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("{Left}")
-        return
-    }
-    if SpaceLayer {
-        Send("6")
-        return
-    }
-    HandleHomeRowMod("h", "{LCtrl down}", "{LCtrl up}", "h")
-}
+*h::HandleHomeRowMod("h", "{LCtrl down}", "{LCtrl up}", "h")
 
-*j::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("{Down}")
-        return
-    }
-    if SpaceLayer {
-        Send("7")
-        return
-    }
-    HandleHomeRowMod("j", "{LWin down}", "{LWin up}", "j")
-}
+*j::HandleHomeRowMod("j", "{LWin down}", "{LWin up}", "j")
 
-*k::{
-    global CapsLayer, SpaceLayer
-    if CapsLayer {
-        Send("{Up}")
-        return
-    }
-    if SpaceLayer {
-        Send("8")
-        return
-    }
-    HandleHomeRowMod("k", "{Alt down}", "{Alt up}", "k")
-}
+*k::HandleHomeRowMod("k", "{Alt down}", "{Alt up}", "k")
 
 ; ==================================
-; Caps レイヤー
+; ESC 同時押しキーマップ
 ; ==================================
-#HotIf CapsLayer
+Esc & h::Send("{Left}")
+Esc & j::Send("{Down}")
+Esc & k::Send("{Up}")
+Esc & l::Send("{Right}")
 
-h::Send("{Left}")
-j::Send("{Down}")
-k::Send("{Up}")
-l::Send("{Right}")
-
-n::Send("{Home}")
-m::Send("{End}")
-
-#HotIf
-
+Esc & n::Send("{Home}")
+Esc & m::Send("{End}")
 ; ==================================
-; Space レイヤー
+; Space 同時押しキーマップ
 ; ==================================
-#HotIf SpaceLayer
-
-a::Send("1")
-+a::Send("{!}")
-s::Send("2")
-+s::Send("{@}")
-d::Send("3")
-+d::Send("{#}")
-f::Send("4")
-+f::Send("{$}")
-g::Send("5")
-+g::Send("{%}")
-h::Send("6")
-+h::Send("{^}")
-j::Send("7")
-+j::Send("{&}")
-k::Send("8")
-+k::Send("{*}")
-l::Send("9")
-+l::Send("{(}")
-`;::Send("0")
-+`;::Send("{)}")
-
-#HotIf
+Space & a::Send("1")
+Space & s::Send("2")
+Space & d::Send("3")
+Space & f::Send("4")
+Space & g::Send("5")
+Space & h::Send("6")
+Space & j::Send("7")
+Space & k::Send("8")
+Space & l::Send("9")
+Space & `;::Send("0")
+Space & Esc::Send("{vkF3sc029}")
