@@ -11,13 +11,7 @@
         Send("{Shift up}")
 }
 ; ---------- Caps ----------
-*Esc::{
-    ; 長押し判定
-    if KeyWait("Space", "T0.2") {
-        ; 単押し → Space
-        Send("{Esc}")
-    }
-}
+*Esc::Send("{Esc}")
 
 ; ---------- Space ----------
 Space::Send("{Space}")
@@ -31,12 +25,17 @@ Space::Send("{Space}")
 HandleHomeRowMod(key, modDown, modUp, tapKey) {
     ih := InputHook("L1 T0.2", "{BackSpace}{Enter}{Tab}{Esc}{LShift}{RShift}{LCtrl}{RCtrl}{LAlt}{RAlt}{LWin}{RWin}{Left}{Right}{Up}{Down}{Home}{End}{PgUp}{PgDn}{Del}{Ins}")
     ih.Start()
-    
+
     if KeyWait(key, "T0.2") {
         ih.Stop()
         ; 0.15秒以内に離された（短押し）
         ; 待機中に他のキーが押されていた場合は、それも続けて送る
-        Send(tapKey ih.Input (ih.EndKey ? "{" ih.EndKey "}" : ""))
+
+        ; シフトキーが押されている場合は大文字を出力
+        shiftPressed := GetKeyState("Shift", "P")
+        outputKey := shiftPressed ? StrUpper(tapKey) : tapKey
+
+        Send(outputKey ih.Input (ih.EndKey ? "{" ih.EndKey "}" : ""))
     } else {
         ; 0.15秒経っても押されたまま（長押し -> 修飾キー）
         Send(modDown)
