@@ -20,19 +20,6 @@ SpaceLayer := false
     }
 }
 
-*RShift::{
-    ; 長押し判定
-    if KeyWait("RShift", "T0.2") {
-        ; 単押し → IME
-        Send("{vkF3sc029}")
-    } else {
-        ; 長押し → 通常のShiftとして機能
-        Send("{RShift down}")
-        KeyWait("RShift")
-        Send("{RShift up}")
-    }
-}
-
 ; ---------- Caps ----------
 CapsLock::{
     global CapsLayer
@@ -69,6 +56,31 @@ CapsLock::{
 }
 
 ; ==================================
+; ヘルパー関数
+; ==================================
+
+; Home Row Mod 用の判定関数
+; key: 物理キー名, modDown: 修飾キー押し下げ, modUp: 修飾キー離し, tapKey: 単押し時のキー
+HandleHomeRowMod(key, modDown, modUp, tapKey) {
+    ih := InputHook("L1 T0.2", "{BackSpace}{Enter}{Tab}{Esc}{LShift}{RShift}{LCtrl}{RCtrl}{LAlt}{RAlt}{LWin}{RWin}{Left}{Right}{Up}{Down}{Home}{End}{PgUp}{PgDn}{Del}{Ins}")
+    ih.Start()
+    
+    if KeyWait(key, "T0.2") {
+        ih.Stop()
+        ; 0.15秒以内に離された（短押し）
+        ; 待機中に他のキーが押されていた場合は、それも続けて送る
+        Send(tapKey ih.Input (ih.EndKey ? "{" ih.EndKey "}" : ""))
+    } else {
+        ; 0.15秒経っても押されたまま（長押し -> 修飾キー）
+        Send(modDown)
+        if (ih.Input != "" || ih.EndKey != "")
+            Send(ih.Input (ih.EndKey ? "{" ih.EndKey "}" : ""))
+        KeyWait(key)
+        Send(modUp)
+    }
+}
+
+; ==================================
 ; デフォルトレイヤー
 ; ==================================
 '::Send("{-}")
@@ -77,146 +89,68 @@ CapsLock::{
 
 *d::{
     global CapsLayer, SpaceLayer
-    
-    ; レイヤーがアクティブな場合は通常のDとして機能
     if CapsLayer || SpaceLayer {
         Send("d")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("d", "T0.2") {
-        ; 単押し → 通常のd
-        Send("d")
-    } else {
-        ; 長押し → Alt
-        Send("{Alt down}")
-        KeyWait("d")
-        Send("{Alt up}")
-    }
+    HandleHomeRowMod("d", "{Alt down}", "{Alt up}", "d")
 }
 
 *f::{
     global CapsLayer, SpaceLayer
-    
-    ; レイヤーがアクティブな場合は通常のFとして機能
     if CapsLayer || SpaceLayer {
         Send("f")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("f", "T0.2") {
-        ; 単押し → 通常のf
-        Send("f")
-    } else {
-        ; 長押し → Win
-        Send("{LWin down}")
-        KeyWait("f")
-        Send("{LWin up}")
-    }
+    HandleHomeRowMod("f", "{LWin down}", "{LWin up}", "f")
 }
 
 *g::{
     global CapsLayer, SpaceLayer
-    
-    ; レイヤーがアクティブな場合は通常のGとして機能
     if CapsLayer || SpaceLayer {
         Send("g")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("g", "T0.2") {
-        ; 単押し → 通常のg
-        Send("g")
-    } else {
-        ; 長押し → Ctrl
-        Send("{LCtrl down}")
-        KeyWait("g")
-        Send("{LCtrl up}")
-    }
+    HandleHomeRowMod("g", "{LCtrl down}", "{LCtrl up}", "g")
 }
 
 *h::{
     global CapsLayer, SpaceLayer
-    
-    ; Capsレイヤーがアクティブな場合はCapsレイヤーの動作を優先
     if CapsLayer {
         Send("{Left}")
         return
     }
-    
-    ; Spaceレイヤーがアクティブな場合はSpaceレイヤーの動作を優先
     if SpaceLayer {
         Send("(")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("h", "T0.2") {
-        ; 単押し → 通常のh
-        Send("h")
-    } else {
-        ; 長押し → Ctrl
-        Send("{LCtrl down}")
-        KeyWait("h")
-        Send("{LCtrl up}")
-    }
+    HandleHomeRowMod("h", "{LCtrl down}", "{LCtrl up}", "h")
 }
 
 *j::{
     global CapsLayer, SpaceLayer
-    
-    ; Capsレイヤーがアクティブな場合はCapsレイヤーの動作を優先
     if CapsLayer {
         Send("{Down}")
         return
     }
-    
-    ; Spaceレイヤーがアクティブな場合はSpaceレイヤーの動作を優先
     if SpaceLayer {
         Send(")")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("j", "T0.2") {
-        ; 単押し → 通常のj
-        Send("j")
-    } else {
-        ; 長押し → Win
-        Send("{LWin down}")
-        KeyWait("j")
-        Send("{LWin up}")
-    }
+    HandleHomeRowMod("j", "{LWin down}", "{LWin up}", "j")
 }
 
 *k::{
     global CapsLayer, SpaceLayer
-    
-    ; Capsレイヤーがアクティブな場合はCapsレイヤーの動作を優先
     if CapsLayer {
         Send("{Up}")
         return
     }
-    
-    ; Spaceレイヤーがアクティブな場合はSpaceレイヤーの動作を優先
     if SpaceLayer {
         Send("[")
         return
     }
-    
-    ; 長押し判定
-    if KeyWait("k", "T0.2") {
-        ; 単押し → 通常のk
-        Send("k")
-    } else {
-        ; 長押し → Alt
-        Send("{Alt down}")
-        KeyWait("k")
-        Send("{Alt up}")
-    }
+    HandleHomeRowMod("k", "{Alt down}", "{Alt up}", "k")
 }
 
 ; ==================================
