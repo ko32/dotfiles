@@ -89,8 +89,12 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 
 *d::{
     global CapsLayer, SpaceLayer
-    if CapsLayer || SpaceLayer {
+    if CapsLayer {
         Send("d")
+        return
+    }
+    if SpaceLayer {
+        Send("3")
         return
     }
     HandleHomeRowMod("d", "{Alt down}", "{Alt up}", "d")
@@ -98,8 +102,12 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 
 *f::{
     global CapsLayer, SpaceLayer
-    if CapsLayer || SpaceLayer {
+    if CapsLayer {
         Send("f")
+        return
+    }
+    if SpaceLayer {
+        Send("4")
         return
     }
     HandleHomeRowMod("f", "{LWin down}", "{LWin up}", "f")
@@ -107,8 +115,12 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
 
 *g::{
     global CapsLayer, SpaceLayer
-    if CapsLayer || SpaceLayer {
+    if CapsLayer {
         Send("g")
+        return
+    }
+    if SpaceLayer {
+        Send("5")
         return
     }
     HandleHomeRowMod("g", "{LCtrl down}", "{LCtrl up}", "g")
@@ -173,6 +185,11 @@ m::Send("{End}")
 ; ==================================
 #HotIf SpaceLayer
 
+a::Send("1")
+s::Send("2")
+d::Send("3")
+f::Send("4")
+g::Send("5")
 h::Send("6")
 j::Send("7")
 k::Send("8")
