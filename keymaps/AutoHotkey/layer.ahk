@@ -121,7 +121,7 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
         return
     }
     if SpaceLayer {
-        Send("(")
+        Send("6")
         return
     }
     HandleHomeRowMod("h", "{LCtrl down}", "{LCtrl up}", "h")
@@ -134,7 +134,7 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
         return
     }
     if SpaceLayer {
-        Send(")")
+        Send("7")
         return
     }
     HandleHomeRowMod("j", "{LWin down}", "{LWin up}", "j")
@@ -147,7 +147,7 @@ HandleHomeRowMod(key, modDown, modUp, tapKey) {
         return
     }
     if SpaceLayer {
-        Send("[")
+        Send("8")
         return
     }
     HandleHomeRowMod("k", "{Alt down}", "{Alt up}", "k")
@@ -173,10 +173,11 @@ m::Send("{End}")
 ; ==================================
 #HotIf SpaceLayer
 
-h::Send("(")
-j::Send(")")
-k::Send("[")
-l::Send("]")
+h::Send("6")
+j::Send("7")
+k::Send("8")
+l::Send("9")
+`;::Send("0")
 
 u::Send("{")
 o::Send("}")
