@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 
 ; ==================================
-; Caps / Space デュアルレイヤー
+; Space レイヤー
 ; AutoHotkey v2
 ; ==================================
 
@@ -12,9 +12,7 @@
         KeyWait("Shift")
         Send("{Shift up}")
 }
-; ---------- Caps ----------
-*Esc::Send("{Esc}")
-
+; ---------- Ctrl ----------[]
 ; ---------- Space ----------
 Space::Send("{Space}")
 
@@ -64,15 +62,15 @@ Space::Send("{Space}")
 ;*l::HandleHomeRowMod("l", "{LCtrl down}", "{LCtrl up}", "l")
 
 ; ==================================
-; Ctrl 同時押しキーマップ
+; Tab 同時押しキーマップ
 ; ==================================
-Ctrl & h::Send("{Left}")
-Ctrl & j::Send("{Down}")
-Ctrl & k::Send("{Up}")
-Ctrl & l::Send("{Right}")
-
-Ctrl & n::Send("{Home}")
-Ctrl & m::Send("{End}")
+;Tab & h::Send("{Left}")
+;Tab & j::Send("{Down}")
+;Tab & k::Send("{Up}")
+;Tab & l::Send("{Right}")
+;
+;Tab & n::Send("{Home}")
+;Tab & m::Send("{End}")
 ; ==================================
 ; Space 同時押しキーマップ
 ; ==================================
