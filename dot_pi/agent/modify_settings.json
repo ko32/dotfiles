@@ -13,6 +13,7 @@
         "npm:@plannotator/pi-extension"
         "npm:cc-safety-net"
         "npm:pi-zentui"
+        "npm:@lanitech/pi-ja"
     )
     | toPrettyJson
 }}
